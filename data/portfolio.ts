@@ -42,7 +42,7 @@ export const about = {
 export const experience = [
   {
     company: "Suyog Computech Pvt. Ltd.",
-    role: "Associate Software Engineer",
+    role: "Software Engineer",
     period: "Apr 2022 — Present",
     location: "Bhubaneswar, Odisha",
     // Figures like "20%" are highlighted automatically.
