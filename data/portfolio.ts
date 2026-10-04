@@ -11,7 +11,7 @@ export const profile = {
   roles: ["React Native Developer", "Java Spring Boot Developer", "React.js · MySQL · REST APIs"],
   tagline: "Mobile apps on the front, Spring Boot on the back",
   // Canonical URL of the deployed site — used for SEO, Open Graph and the sitemap.
-  siteUrl: "https://malaya-portfolio.vercel.app",
+  siteUrl: "https://malaya-portfolio-sage.vercel.app",
   intro:
     "Full-stack engineer with 4+ years shipping production systems end to end — React Native and React.js on the front, Java Spring Boot and MySQL on the back. Travel, fintech, e-commerce, logistics and government platforms, from the first screen to the last REST endpoint.",
   experience: "4+ Years Experience",
