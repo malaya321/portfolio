@@ -2,41 +2,527 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Animatable integer: drives the CSS-only count-up on the About stat tiles. */
+@property --n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+:root {
+  --ion: #6ef3ff;
+  --plasma: #8b7bff;
+  --flare: #ff7ad9;
+  --line: rgba(255, 255, 255, 0.09);
+  --holo: linear-gradient(100deg, #6ef3ff, #8b7bff 38%, #ff7ad9 68%, #ffd36e);
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #0a0a0f;
-  color: #e5e7eb;
+  background-color: #04050a;
+  color: #e8ecf5;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle radial glow backdrop */
-.bg-glow {
-  background-image:
-    radial-gradient(40rem 40rem at 80% -10%, rgba(99, 102, 241, 0.12), transparent),
-    radial-gradient(30rem 30rem at 0% 20%, rgba(34, 211, 238, 0.08), transparent);
+::selection {
+  background: rgba(110, 243, 255, 0.3);
 }
 
-/* Custom scrollbar */
+:focus-visible {
+  outline: 2px solid var(--ion);
+  outline-offset: 3px;
+}
+
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0f;
+  background: #04050a;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a38;
+  background: #1b2030;
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3a4a;
+  background: #2a3145;
 }
 
-.gradient-text {
-  background: linear-gradient(90deg, #818cf8, #22d3ee);
+@layer components {
+  /* Small monospace instrument label, used all over the interface. */
+  .hud {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted;
+  }
+
+  .chip {
+    @apply rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-gray-300;
+  }
+
+  /* Primary button: dark glass with a holographic edge. */
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition duration-300;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#0a0c14, #0a0c14) padding-box,
+      var(--holo) border-box;
+    box-shadow: 0 0 28px -8px var(--ion);
+  }
+  .btn:hover {
+    background:
+      linear-gradient(#141829, #141829) padding-box,
+      var(--holo) border-box;
+    box-shadow: 0 0 38px -4px var(--ion);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-gray-100 transition duration-300 hover:border-accent2/60 hover:bg-white/10;
+  }
+}
+
+/* ---------- Backdrop: aurora light, dot grid, film grain, cursor light ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000, transparent);
+}
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.aurora {
+  position: absolute;
+  width: 50vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+  animation: drift 28s ease-in-out infinite alternate;
+}
+.aurora:nth-child(1) {
+  top: -22vmax;
+  right: -12vmax;
+  background: var(--plasma);
+  opacity: 0.34;
+}
+.aurora:nth-child(2) {
+  top: 35vh;
+  left: -28vmax;
+  background: var(--ion);
+  opacity: 0.2;
+  animation-duration: 36s;
+  animation-direction: alternate-reverse;
+}
+.aurora:nth-child(3) {
+  bottom: -30vmax;
+  right: 5vmax;
+  background: var(--flare);
+  opacity: 0.16;
+  animation-duration: 44s;
+}
+@keyframes drift {
+  to {
+    transform: translate3d(9vmax, 7vmax, 0) scale(1.18);
+  }
+}
+/* --mx / --my are set by components/PointerFx.tsx */
+.cursor-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    560px circle at var(--mx, -999px) var(--my, -999px),
+    rgba(110, 243, 255, 0.09),
+    transparent 60%
+  );
+}
+
+/* Corner brackets framing the viewport. */
+.frame {
+  position: fixed;
+  inset: 14px;
+  z-index: 40;
+  pointer-events: none;
+  --c: rgba(110, 243, 255, 0.5);
+  --l: linear-gradient(var(--c), var(--c));
+  background:
+    var(--l) left top / 20px 1px,
+    var(--l) left top / 1px 20px,
+    var(--l) right top / 20px 1px,
+    var(--l) right top / 1px 20px,
+    var(--l) left bottom / 20px 1px,
+    var(--l) left bottom / 1px 20px,
+    var(--l) right bottom / 20px 1px,
+    var(--l) right bottom / 1px 20px;
+  background-repeat: no-repeat;
+}
+
+/* ---------- Glass panel ----------
+   --h tints the glow (hue, 0–360). --px / --py (pointer position inside the
+   panel) and --rx / --ry (tilt) are set by components/PointerFx.tsx. */
+.panel {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      420px circle at var(--px, -999px) var(--py, -999px),
+      hsl(var(--h, 186) 100% 72% / 0.14),
+      transparent 45%
+    ),
+    radial-gradient(120% 90% at 100% 0%, hsl(var(--h, 186) 100% 60% / 0.1), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  transition: border-color 0.3s;
+}
+.panel:hover {
+  border-color: hsl(var(--h, 186) 100% 72% / 0.45);
+}
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 1px solid hsl(var(--h, 186) 100% 72% / 0.75);
+  pointer-events: none;
+}
+.panel::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 20px;
+}
+.panel::after {
+  right: -1px;
+  bottom: -1px;
+  border-left: 0;
+  border-top: 0;
+  border-bottom-right-radius: 20px;
+}
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    border-color 0.3s;
+}
+
+/* ---------- Type effects ---------- */
+.holo-text {
+  background: var(--holo);
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 0 28px rgba(110, 243, 255, 0.28));
+  animation: shimmer 9s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+  to {
+    background-position: 100% 0;
+  }
+}
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+}
+
+/* Hero load-in, staggered by --i. */
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+    filter: blur(8px);
+  }
+}
+
+/* Rotating job titles. --count (set by Hero) is the number of items; each item
+   is shown for 3s, so the full cycle is count × 3s. --i is the item's index. */
+.rotator {
+  --count: 3;
+  display: inline-grid;
+  overflow: hidden;
+}
+.rotator > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: rotate-role calc(var(--count) * 3s) infinite;
+  animation-delay: calc(var(--i, 0) * 3s);
+}
+@keyframes rotate-role {
+  0% {
+    opacity: 0;
+    translate: 0 100%;
+  }
+  4%,
+  30% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  34%,
+  100% {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+/* Cycle percentages above assume 3 items; for other counts compress the visible window. */
+.rotator[style*="--count: 4"] > span { animation-name: rotate-role-4; }
+@keyframes rotate-role-4 {
+  0% { opacity: 0; translate: 0 100%; }
+  3%, 22% { opacity: 1; translate: 0 0; }
+  25%, 100% { opacity: 0; translate: 0 -100%; }
+}
+
+/* ---------- Hero: receding grid floor ---------- */
+.floor {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46vh;
+  overflow: hidden;
+  perspective: 520px;
+  opacity: 0.5;
+  pointer-events: none;
+  mask-image: linear-gradient(to top, #000, transparent 85%);
+}
+.floor::before {
+  content: "";
+  position: absolute;
+  inset: -64px -40% 0;
+  background-image:
+    linear-gradient(rgba(110, 243, 255, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 243, 255, 0.3) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform-origin: 50% 100%;
+  transform: rotateX(64deg);
+  animation: floor 4s linear infinite;
+}
+@keyframes floor {
+  to {
+    transform: rotateX(64deg) translateY(64px);
+  }
+}
+
+/* ---------- Hero: orbital core around the photo ---------- */
+.core {
+  position: relative;
+  width: min(360px, 70vw);
+  aspect-ratio: 1;
+}
+.core::before {
+  content: "";
+  position: absolute;
+  inset: 27%;
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent 0 8%,
+    var(--ion),
+    transparent 34% 48%,
+    var(--plasma),
+    transparent 70% 82%,
+    var(--flare),
+    transparent
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation: spin 7s linear infinite;
+}
+.core::after {
+  content: "";
+  position: absolute;
+  inset: 20%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(110, 243, 255, 0.3), transparent 70%);
+  filter: blur(20px);
+}
+/* Rings around the portrait. Named "orbit" because Tailwind already has a .ring utility. */
+.orbit {
+  position: absolute;
+  inset: var(--inset, 0);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  animation: spin var(--d, 32s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+/* A label riding an orbit: counter-rotates so it stays upright. */
+.orbit > span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+  animation: spin var(--d, 32s) linear infinite reverse;
+  animation-delay: var(--delay, 0s);
+}
+.orbit-ticks {
+  --d: 90s;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  animation-direction: reverse;
+}
+/* The visible path the labels travel along. */
+.orbit-track {
+  --inset: 6%;
+  border-color: rgba(110, 243, 255, 0.3);
+  box-shadow:
+    0 0 26px rgba(110, 243, 255, 0.16),
+    inset 0 0 26px rgba(110, 243, 255, 0.1);
+  animation: none;
+}
+/* Invisible: only carries one label around the track. */
+.orbit-carrier {
+  --inset: 6%;
+  border-color: transparent;
+}
+.orbit-arc {
+  --inset: 17%;
+  --d: 13s;
+  border: 2px solid transparent;
+  border-top-color: var(--ion);
+  border-right-color: rgba(139, 123, 255, 0.7);
+}
+.core-photo {
+  position: absolute;
+  inset: 32%;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(110, 243, 255, 0.55),
+    0 0 50px rgba(110, 243, 255, 0.35);
+}
+/* Scanlines + tint, so the portrait reads as a transmission. */
+.core-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(4, 5, 10, 0.22) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, rgba(110, 243, 255, 0.16), rgba(139, 123, 255, 0.2));
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ---------- Marquee (two identical tracks, each slides one full width) ---------- */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee > div {
+  display: flex;
+  flex-shrink: 0;
+  gap: 3rem;
+  padding-right: 3rem;
+  animation: marquee 60s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------- Scroll-driven motion (native CSS; browsers without it just show the content) ---------- */
+.count {
+  counter-reset: n var(--n);
+}
+.count::before {
+  content: counter(n);
+}
+.progress {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+    .count {
+      animation: count linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 36%;
+    }
+    .progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 60;
+      height: 2px;
+      background: var(--holo);
+      transform-origin: 0 50%;
+      animation: grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+  }
+}
+@keyframes count {
+  from {
+    --n: 0;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Phones: fewer blurred layers and no grain, which are expensive on mobile GPUs. */
+@media (max-width: 640px) {
+  .aurora:nth-child(3) {
+    display: none;
+  }
+  .aurora {
+    filter: blur(60px);
+  }
+  .backdrop::after {
+    display: none;
+  }
+  .floor {
+    height: 32vh;
+    opacity: 0.35;
+  }
+}
+
+/* Lock page scroll while the mobile menu is open. */
+body.menu-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rotator > span:first-child {
+    opacity: 1;
+  }
 }

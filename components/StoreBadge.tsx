@@ -1,47 +1,26 @@
 import { GooglePlayIcon, AppleIcon, ArrowIcon } from "./icons";
 
-type Store = "play" | "app" | "web";
-
 const config = {
-  play: { label: "Google Play", Icon: GooglePlayIcon },
-  app: { label: "App Store", Icon: AppleIcon },
-  web: { label: "Live Site", Icon: ArrowIcon },
+  play: { label: "Google Play", platform: "Android", Icon: GooglePlayIcon },
+  app: { label: "App Store", platform: "iOS", Icon: AppleIcon },
+  web: { label: "Live site", platform: "Web", Icon: ArrowIcon },
 };
 
 export default function StoreBadge({
   store,
   href,
 }: {
-  store: Store;
+  store: keyof typeof config;
   href: string;
 }) {
-  const { label, Icon } = config[store];
-  const isPlaceholder = href === "#" || href === "";
+  const { label, platform, Icon } = config[store];
 
-  const inner = (
-    <>
-      <Icon className="h-4 w-4" />
-      <span className="flex flex-col leading-none">
-        <span className="text-[9px] uppercase tracking-wide text-muted">
-          {store === "web" ? "View" : "Get it on"}
-        </span>
-        <span>{label}</span>
-      </span>
-    </>
-  );
-
-  const baseClass =
-    "inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium transition-colors";
-
-  // Placeholder: render a non-clickable span (keeps this a Server Component).
-  if (isPlaceholder) {
+  // No real URL yet ("#"): show the platform as a plain tag rather than a dead button.
+  if (href === "#" || href === "") {
     return (
-      <span
-        aria-disabled="true"
-        title="Link coming soon"
-        className={`${baseClass} cursor-not-allowed border-border/60 bg-bg/40 text-muted/60`}
-      >
-        {inner}
+      <span className="chip inline-flex items-center gap-2">
+        <Icon className="h-3.5 w-3.5" />
+        {platform}
       </span>
     );
   }
@@ -51,10 +30,11 @@ export default function StoreBadge({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      title={label}
-      className={`${baseClass} border-border bg-bg text-gray-100 hover:border-accent hover:text-white`}
+      className="chip inline-flex items-center gap-2 !border-accent2/40 !text-white transition-colors hover:!bg-accent2/10"
     >
-      {inner}
+      <Icon className="h-3.5 w-3.5" />
+      {label}
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
 }

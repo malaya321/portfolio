@@ -1,19 +1,22 @@
 export default function SectionHeading({
+  index,
   eyebrow,
   title,
 }: {
+  index: string;
   eyebrow: string;
   title: string;
 }) {
   return (
-    <div className="mb-12">
-      <p className="text-sm font-semibold uppercase tracking-widest text-accent2">
+    <div className="reveal mb-12">
+      <p className="hud flex items-center gap-3">
+        <span className="text-accent2">[ {index} ]</span>
         {eyebrow}
+        <span className="h-px flex-1 bg-gradient-to-r from-white/25 to-transparent" />
       </p>
-      <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-50 sm:text-4xl">
+      <h2 className="mt-5 text-balance font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
         {title}
       </h2>
-      <div className="mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-accent to-accent2" />
     </div>
   );
 }

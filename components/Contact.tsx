@@ -1,94 +1,47 @@
+import type { CSSProperties } from "react";
 import { profile } from "@/data/portfolio";
+import { channels } from "./channels";
 import SectionHeading from "./SectionHeading";
-import { LinkedInIcon, MailIcon, GitHubIcon, PhoneIcon } from "./icons";
+import { ArrowIcon } from "./icons";
 
 export default function Contact() {
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-border/50 bg-surface/30">
+    <section id="contact" className="scroll-mt-24">
       <div className="mx-auto max-w-6xl px-6 py-24">
-        <SectionHeading eyebrow="Contact" title="Let's work together" />
+        <SectionHeading index="05" eyebrow="Contact" title="Let's build what's next" />
 
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <p className="text-lg leading-relaxed text-muted">
-              I&apos;m open to new roles, freelance projects, and interesting collaborations.
-              Whether you have a mobile app idea or need an experienced React Native developer
-              on your team, I&apos;d love to hear from you.
-            </p>
-
-            <div className="mt-8 space-y-4">
-              <a
-                href={`mailto:${profile.email}`}
-                className="group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent"
-              >
-                <span className="grid h-11 w-11 place-items-center rounded-lg bg-bg text-accent2">
-                  <MailIcon className="h-5 w-5" />
+        <div className="grid gap-5 lg:grid-cols-2">
+          <div className="space-y-4">
+            {channels.map(({ label, text, href, Icon, props }) => (
+              <a key={label} href={href} {...props} className="panel reveal group flex items-center gap-4 p-4">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 text-accent2">
+                  <Icon className="h-5 w-5" />
                 </span>
-                <span>
-                  <span className="block text-xs uppercase tracking-wide text-muted">Email</span>
-                  <span className="text-gray-100 group-hover:text-white">{profile.email}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="hud block">{label}</span>
+                  <span className="mt-1 block truncate text-gray-100">{text}</span>
                 </span>
+                <ArrowIcon className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-1 group-hover:text-accent2" />
               </a>
-
-              {profile.phone && (
-                <a
-                  href={`tel:${profile.phone.replace(/\s/g, "")}`}
-                  className="group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent"
-                >
-                  <span className="grid h-11 w-11 place-items-center rounded-lg bg-bg text-accent2">
-                    <PhoneIcon className="h-5 w-5" />
-                  </span>
-                  <span>
-                    <span className="block text-xs uppercase tracking-wide text-muted">Phone</span>
-                    <span className="text-gray-100 group-hover:text-white">{profile.phone}</span>
-                  </span>
-                </a>
-              )}
-
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent"
-              >
-                <span className="grid h-11 w-11 place-items-center rounded-lg bg-bg text-accent2">
-                  <LinkedInIcon className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block text-xs uppercase tracking-wide text-muted">LinkedIn</span>
-                  <span className="text-gray-100 group-hover:text-white">Connect with me</span>
-                </span>
-              </a>
-
-              {profile.github && (
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent"
-                >
-                  <span className="grid h-11 w-11 place-items-center rounded-lg bg-bg text-accent2">
-                    <GitHubIcon className="h-5 w-5" />
-                  </span>
-                  <span>
-                    <span className="block text-xs uppercase tracking-wide text-muted">GitHub</span>
-                    <span className="text-gray-100 group-hover:text-white">View my code</span>
-                  </span>
-                </a>
-              )}
-            </div>
+            ))}
           </div>
 
-          <div className="flex flex-col justify-center rounded-2xl border border-border bg-gradient-to-br from-accent/10 to-accent2/10 p-10 text-center">
-            <h3 className="text-2xl font-bold text-gray-50">Have a project in mind?</h3>
-            <p className="mt-3 text-muted">
-              Drop me a line and I&apos;ll get back to you within a day.
+          <div
+            className="panel reveal flex flex-col justify-center p-10 text-center"
+            style={{ "--h": 265 } as CSSProperties}
+          >
+            <p className="hud !text-accent2">Open channel</p>
+            <h3 className="mt-4 font-display text-2xl font-semibold text-white sm:text-3xl">
+              Have a project in mind?
+            </h3>
+            <p className="mt-4 leading-relaxed text-muted">
+              I&apos;m open to new roles, freelance projects and interesting collaborations — mobile
+              apps, web apps, or the AI agents and automations behind them. Drop me a line and
+              I&apos;ll get back to you within a day.
             </p>
-            <a
-              href={`mailto:${profile.email}`}
-              className="mt-6 inline-flex items-center justify-center gap-2 self-center rounded-full bg-gradient-to-r from-accent to-accent2 px-8 py-3 text-sm font-semibold text-bg transition-transform hover:scale-105"
-            >
-              Say Hello
+            <a href={`mailto:${profile.email}`} className="btn group mt-8 self-center">
+              Say hello
+              <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
         </div>
