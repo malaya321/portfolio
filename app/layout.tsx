@@ -19,13 +19,13 @@ export const metadata: Metadata = {
   creator: profile.name,
   keywords: [
     "React Native Developer",
-    "Generative AI",
-    "AI Agents",
-    "RAG",
-    "n8n Automation",
+    "Java Spring Boot Developer",
+    "Full Stack Developer",
     "React.js",
-    "Next.js",
+    "MySQL",
+    "Spring Boot",
     "Mobile App Developer",
+    "REST API",
     profile.name,
     "Bhubaneswar",
   ],
@@ -54,7 +54,7 @@ const jsonLd = {
   image: `${profile.siteUrl}/malaya-profile.jpg`,
   address: { "@type": "PostalAddress", addressLocality: "Bhubaneswar", addressRegion: "Odisha", addressCountry: "IN" },
   sameAs: [profile.linkedin, profile.github].filter(Boolean),
-  knowsAbout: ["React Native", "React.js", "Next.js", "TypeScript", "Generative AI", "RAG", "AI Agents", "n8n"],
+  knowsAbout: ["React Native", "React.js", "Java", "Spring Boot", "MySQL", "PostgreSQL", "REST APIs", "TypeScript"],
 };
 
 export default function RootLayout({

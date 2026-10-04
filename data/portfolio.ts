@@ -6,19 +6,19 @@
 
 export const profile = {
   name: "Malaya Ranjan Dalabehera",
-  role: "React Native Developer",
+  role: "React Native & Java Spring Boot Developer",
   // Rotates under your name in the hero (any number of items works).
-  roles: ["React Native Developer", "Generative AI & Automation", "AI Agents · RAG · n8n"],
-  tagline: "Cross-platform apps, and the AI that runs inside them",
+  roles: ["React Native Developer", "Java Spring Boot Developer", "React.js · MySQL · REST APIs"],
+  tagline: "Mobile apps on the front, Spring Boot on the back",
   // Canonical URL of the deployed site — used for SEO, Open Graph and the sitemap.
   siteUrl: "https://malaya-portfolio.vercel.app",
   intro:
-    "React Native and React.js developer with 4+ years shipping cross-platform mobile and web apps — from travel and fintech to e-commerce. Now building the AI layer on top: agents, RAG systems and n8n automations.",
+    "Full-stack engineer with 4+ years shipping production systems end to end — React Native and React.js on the front, Java Spring Boot and MySQL on the back. Travel, fintech, e-commerce, logistics and government platforms, from the first screen to the last REST endpoint.",
   experience: "4+ Years Experience",
   location: "Bhubaneswar, Odisha, India",
   coords: "20.2961° N · 85.8245° E",
   // Labels that orbit your photo in the hero.
-  orbit: ["React Native", "AI Agents", "RAG", "n8n"],
+  orbit: ["React Native", "Spring Boot", "React.js", "MySQL"],
   // ---- Contact (leave a field empty to hide its link) ----
   email: "ranjanmalayatwo000@gmail.com",
   phone: "+91 83277 01503",
@@ -29,13 +29,13 @@ export const profile = {
 
 export const about = {
   summary:
-    "I'm a React Native and React.js developer with 4+ years building responsive, cross-platform mobile and web applications — and I'm now extending that work into Generative AI: AI agents, RAG systems, and workflow automation with n8n. I'm comfortable across RESTful API development, system integration and scalable architecture, and I build LLM apps with OpenAI and Gemini. Along the way I've cut page-load times by 50%, pushed test coverage past 85% and shortened release cycles by 20%. I care about clean code, real problem-solving, and shipping high-quality experiences with cross-functional teams.",
+    "I'm a full-stack developer who owns the whole feature: the React Native or React.js screen the user touches, the Java Spring Boot service behind it, and the MySQL schema underneath. Over 4+ years I've built and shipped cross-platform mobile apps on both stores, admin and operations dashboards in React.js, and REST backends with Spring Boot, Spring Security, JPA/Hibernate and MySQL/PostgreSQL. Along the way I've cut page-load times by 50%, pushed test coverage past 85% and shortened release cycles by 20%. More recently I've added LLM features — an AI shipment-intake assistant and RAG-based document Q&A — on top of that same stack. I care about clean code, clear APIs and shipping reliable software with cross-functional teams.",
   // Each tile counts up to `value` when it scrolls into view.
   highlights: [
     { value: 4, suffix: "+", label: "Years building" },
+    { value: 8, suffix: "+", label: "Apps & platforms shipped" },
     { value: 50, suffix: "%", label: "Page-load time cut" },
     { value: 85, suffix: "%+", label: "Test coverage" },
-    { value: 20, suffix: "%", label: "Faster releases" },
   ],
 };
 
@@ -47,14 +47,14 @@ export const experience = [
     location: "Bhubaneswar, Odisha",
     // Figures like "20%" are highlighted automatically.
     points: [
-      "Built an AI-powered shipment intake assistant on the company's shipping platform — a conversational LLM flow that turns natural-language input into a structured shipment, with postcode-to-city lookup and product (HS-code) enrichment, integrated with existing Java/Spring REST APIs.",
-      "Explored Generative AI and RAG to add document Q&A and automation features, using OpenAI/Gemini, embeddings, and vector search.",
-      "Collaborated with project managers to define and deliver front-end milestones, improving release timelines by 20%.",
-      "Diagnosed and resolved complex React Native, React.js, and UI/CSS performance issues, reducing page load time by 50% and improving user experience.",
+      "Built and shipped cross-platform React Native apps for travel, fintech, e-commerce and warehouse operations — published on Google Play and the App Store — with payments, maps, push notifications (FCM) and secure JWT/OAuth auth.",
+      "Designed and developed REST backends in Java Spring Boot (Spring Security, JPA/Hibernate) on MySQL and PostgreSQL, including the multi-carrier shipping platform MultiShip and warehouse APIs consumed by mobile and web clients.",
+      "Built admin and operations dashboards in React.js — role-based access, data grids, reporting and exports — for logistics and government audit systems.",
+      "Diagnosed and resolved complex React Native, React.js and UI/CSS performance issues, reducing page load time by 50% and improving user experience.",
       "Optimized state management using React Hooks and Context API, reducing boilerplate by 30% and improving maintainability by 25%.",
-      "Integrated RESTful APIs and third-party libraries for seamless data flow across mobile and web platforms.",
-      "Enhanced engagement via push notifications (FCM) and in-app messaging; implemented secure auth with JWT and OAuth.",
-      "Achieved 85%+ test coverage on key components with Jest and React Testing Library.",
+      "Integrated third-party and carrier APIs, payment gateways and WMS systems for seamless data flow across mobile, web and backend services.",
+      "Collaborated with project managers and QA to define and deliver milestones, improving release timelines by 20%; achieved 85%+ test coverage on key components with Jest and React Testing Library.",
+      "Added LLM-powered features on the existing Spring Boot stack: a conversational shipment-intake assistant and RAG-based document Q&A using OpenAI/Gemini, embeddings and vector search.",
     ],
   },
 ];
@@ -69,60 +69,56 @@ export const education = [
 
 export const skillGroups: { title: string; items: string[] }[] = [
   {
-    title: "AI / GenAI",
-    items: [
-      "Generative AI",
-      "RAG",
-      "AI Agents",
-      "LLM apps (OpenAI, Gemini)",
-      "n8n automation",
-      "Prompt Engineering",
-      "LangChain.js",
-      "Vector DBs (pgvector / Supabase)",
-      "Python",
-    ],
-  },
-  {
-    title: "Frontend / Mobile",
+    title: "Mobile & Frontend",
     items: [
       "React Native",
       "React.js",
       "Next.js",
       "TypeScript",
-      "JavaScript",
-      "Redux",
-      "Redux Toolkit",
-      "HTML",
-      "SCSS",
+      "JavaScript (ES6+)",
+      "Redux / Redux Toolkit",
+      "Context API & Hooks",
       "Material UI",
       "Tailwind CSS",
-      "WebRTC",
+      "HTML / SCSS",
     ],
   },
   {
-    title: "Backend / Data",
-    items: ["Node.js", "RESTful APIs", "Express", "MySQL", "Data Structures", "Design Patterns"],
+    title: "Backend (Java)",
+    items: [
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "Spring Data JPA / Hibernate",
+      "RESTful API design",
+      "Maven",
+      "Node.js / Express",
+    ],
+  },
+  {
+    title: "Databases",
+    items: ["MySQL", "PostgreSQL", "Oracle (WMS integration)", "Query optimisation", "Schema design"],
   },
   {
     title: "Integrations",
-    items: ["Payment gateways", "Maps & Location APIs", "Firebase / FCM push", "JWT & OAuth"],
+    items: ["Payment gateways", "Carrier & shipping APIs", "Maps & Location APIs", "Firebase / FCM push", "JWT & OAuth 2.0"],
   },
   {
-    title: "Cloud / DevOps",
-    items: ["AWS", "NGINX", "CI/CD (Jenkins)"],
+    title: "AI & Automation",
+    items: ["LLM apps (OpenAI, Gemini)", "RAG & vector search", "n8n workflows", "Prompt engineering"],
   },
   {
-    title: "Testing & Tools",
+    title: "Tooling & Delivery",
     items: [
-      "Jest",
-      "React Testing Library",
+      "Git / Bitbucket",
+      "CI/CD (Jenkins)",
+      "AWS",
+      "NGINX",
+      "Jest & React Testing Library",
       "Postman",
-      "VS Code",
-      "Android Studio",
-      "Xcode",
-      "Jira",
-      "Bitbucket",
       "SonarCloud",
+      "Jira",
+      "Android Studio / Xcode",
     ],
   },
 ];
@@ -141,62 +137,46 @@ export type Project = {
 // The first project is shown as the large featured card.
 export const projects: Project[] = [
   {
-    name: "Ship AI",
+    name: "MultiShip",
     description:
-      "AI-powered shipping platform with a Java Spring Boot backend and a React.js frontend, featuring a conversational AI shipment-intake assistant. Uses a RAG structure (embeddings + vector search) for grounded responses, turns natural-language input into a structured shipment, resolves postcodes to cities, and enriches product details (HS code, category) before connecting to carrier APIs for rates and booking.",
-    category: "AI · Shipping Platform",
-    tech: ["React.js", "Java Spring Boot", "Generative AI", "RAG"],
+      "Multi-carrier shipping platform for a US fulfilment company: Java Spring Boot services on PostgreSQL with a React.js operations console. Covers manual and bulk shipment creation, carrier rate shopping and label generation, address and postcode validation, tracking, and a two-way integration with the Oracle warehouse management system. Later extended with an LLM-powered intake assistant that turns a plain-English request into a structured shipment.",
+    category: "Logistics · Full-stack",
+    tech: ["Java Spring Boot", "React.js", "PostgreSQL", "Carrier APIs", "Oracle WMS"],
     web: "#", // TODO: optional live link
     hue: 186,
   },
   {
-    name: "Lead Generation Automation",
+    name: "Thoroughbred PickPack",
     description:
-      "Automated lead-generation pipeline built with n8n: captures leads from forms and inboxes, enriches them with company data, scores and qualifies them with an LLM, then routes each one to the right place (CRM, email sequence or sheet) — running 24/7 with no manual effort.",
-    category: "AI Automation",
-    tech: ["n8n", "OpenAI", "Webhooks", "CRM integration"],
-    hue: 265,
+      "Handheld pick-and-pack app for warehouse floor staff: barcode scanning, wave-based picking, bin and inventory lookups and packing confirmation in React Native, backed by Java Spring Boot APIs on MySQL so pickers, packers and supervisors all see the same live state.",
+    category: "Warehouse Management",
+    tech: ["React Native", "Java Spring Boot", "MySQL", "Barcode scanning", "REST APIs"],
+    hue: 35,
   },
   {
     name: "Book Odisha",
     description:
-      "Mobile app for the Govt. of Odisha covering hotel booking, car rentals, and travel-package management, with vendor-support features for seamless service management.",
-    category: "Travel & Booking",
-    tech: ["React Native", "Node.js", "REST APIs", "Payment Integrations", "Maps"],
+      "Mobile app for the Govt. of Odisha covering hotel booking, car rentals and travel-package management, with vendor-side tools for managing listings and bookings. React Native front end over a Laravel REST API and MySQL, with payment-gateway and maps integration.",
+    category: "Travel & Booking · Government",
+    tech: ["React Native", "Laravel", "MySQL", "Payment Integrations", "Maps"],
     playStore: "#", // TODO
     appStore: "#", // TODO
     hue: 160,
   },
   {
-    name: "Thoroughbred PickPack",
-    description:
-      "Handheld pick-and-pack app for a US fulfilment warehouse: barcode scanning, wave-based picking, bin and inventory lookups, and packing confirmation — all synced in real time with the warehouse management backend so floor staff and supervisors see the same state.",
-    category: "Warehouse Management",
-    tech: ["React Native", "Barcode scanning", "Real-time sync", "REST APIs"],
-    hue: 35,
-  },
-  {
-    name: "Sakhi Dreamlooms",
-    description:
-      "E-commerce app for handloom sarees from Odisha's weavers: rich product catalogue with weave, fabric and price filters, wishlists, secure payment-gateway checkout and order tracking.",
-    category: "E-commerce",
-    tech: ["React Native", "Payment Integrations"],
-    hue: 325,
-  },
-  {
     name: "IPAMS",
     description:
-      "Internal Police Audit Management System for Odisha Police — digitises the full audit lifecycle: scheduling inspections, recording observations, tracking compliance and closure, with role-based dashboards for auditors and unit heads and one-click report generation.",
+      "Internal Police Audit Management System for Odisha Police — digitises the full audit lifecycle: scheduling inspections, recording observations, tracking compliance and closure, with role-based dashboards for auditors and unit heads and one-click report generation. React.js front end over REST APIs.",
     category: "Audit Management · Web",
-    tech: ["React.js", "Role-based access", "Automated reports"],
+    tech: ["React.js", "REST APIs", "Role-based access", "Automated reports"],
     hue: 215,
   },
   {
     name: "Pratikara",
     description:
-      "Cross-platform React Native app published on Google Play and the App Store, built around a clean, fast interface with Firebase-backed real-time data, push notifications and offline-tolerant API access.",
+      "Cross-platform React Native app published on Google Play and the App Store, built around a clean, fast interface with push notifications and offline-tolerant API access, backed by a .NET REST API on PostgreSQL.",
     category: "Mobile App",
-    tech: ["React Native", "Firebase", "REST APIs"],
+    tech: ["React Native", ".NET", "PostgreSQL", "Firebase", "REST APIs"],
     playStore: "#", // TODO
     appStore: "#", // TODO
     hue: 140,

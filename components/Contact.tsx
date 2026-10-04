@@ -35,8 +35,8 @@ export default function Contact() {
               Have a project in mind?
             </h3>
             <p className="mt-4 leading-relaxed text-muted">
-              I&apos;m open to new roles, freelance projects and interesting collaborations — mobile
-              apps, web apps, or the AI agents and automations behind them. Drop me a line and
+              I&apos;m open to new roles, freelance projects and interesting collaborations — React Native
+              apps, React.js dashboards, or the Spring Boot services behind them. Drop me a line and
               I&apos;ll get back to you within a day.
             </p>
             <a href={`mailto:${profile.email}`} className="btn group mt-8 self-center">

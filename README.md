@@ -1,6 +1,6 @@
 # Malaya Ranjan Dalabehera — Portfolio
 
-A futuristic, dark-themed personal portfolio for a React Native & Generative AI developer, built with **Next.js (App Router)** and **Tailwind CSS**. Fully responsive and ready to deploy to Vercel.
+A futuristic, dark-themed personal portfolio for a React Native & Java Spring Boot full-stack developer, built with **Next.js (App Router)** and **Tailwind CSS**. Fully responsive and ready to deploy to Vercel.
 
 ## Quick start
 
@@ -53,7 +53,7 @@ Each project has `playStore` and `appStore` fields set to `"#"` (placeholder). R
 }
 ```
 
-If a project has no app-store presence (e.g. the web-only "Ship AI"), it uses a `web`
+If a project has no app-store presence (e.g. the web-only "MultiShip"), it uses a `web`
 field instead. A project with none of the three fields simply shows no link row.
 
 The first project in the list is the large featured card, and each project's `hue`
